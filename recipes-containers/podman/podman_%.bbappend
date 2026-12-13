@@ -15,6 +15,9 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 RDEPENDS:${PN} += "volatile-binds"
 
 do_install:append() {
+    # Let the socket group reach the API socket
+    sed -i 's|^D! /run/podman .*|D! /run/podman 0750 root podman|' \
+        ${D}${nonarch_libdir}/tmpfiles.d/podman.conf
     install -d ${D}${localstatedir}/lib/containers
     install -d ${D}${systemd_system_unitdir}/podman.service.d
     install -m 0644 ${UNPACKDIR}/storage.conf ${D}${systemd_system_unitdir}/podman.service.d/storage.conf
