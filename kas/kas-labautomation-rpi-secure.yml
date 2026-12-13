@@ -50,5 +50,5 @@ env:
 local_conf_header:
   raspberrypi: |
     RPI_SECURITY_PROFILE = "${SECURITY_PROFILE}"
-    ROOT_PART_SZ =  "4096M"
+    ROOT_PART_SZ =  "8192M"
     DATA_PART_SZ =  "8192M"
