@@ -4,3 +4,10 @@
 /downloads/
 /sstate-cache/
 /.kas/
+
+# Local signing keys
+/kas/kas-signing-keys.yml
+/*-secure-keys
+
+# Local agent instructions
+/AGENTS.md
