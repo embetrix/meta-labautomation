@@ -96,7 +96,9 @@ OpenEmbedded/Yocto layer for building a Linux controller for lab automation and 
     <tr>
       <td>AI automation</td>
       <td>
-        <a href="https://modelcontextprotocol.io/">MCP</a>
+        <a href="https://modelcontextprotocol.io/">MCP</a> ·
+        <a href="recipes-containers/claude-code/README.md">Claude Code</a> ·
+        <a href="recipes-containers/codex-cli/README.md">Codex CLI</a>
       </td>
     </tr>
   </tbody>
