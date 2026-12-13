@@ -45,21 +45,26 @@ jobs:
           name: ci-container
           path: ${{ runner.temp }}
 
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y podman
+
       - name: Load CI container
-        run: docker load --input "$RUNNER_TEMP/labautomation-ci.tar"
+        run: podman load --input "$RUNNER_TEMP/labautomation-ci.tar"
 
       - name: Parse recipes without building
         env:
           KAS_MACHINE: ${{ matrix.machine }}
           KAS_CLONE_DEPTH: '1'
         run: |
-          docker run --rm \
+          podman run --rm --userns keep-id \
             --user "$(id -u):$(id -g)" \
             --volume "$GITHUB_WORKSPACE:/work" \
             --workdir /work \
             --env KAS_MACHINE \
             --env KAS_CLONE_DEPTH \
-            labautomation-ci:check bash -euc '
+            localhost/labautomation-ci:check bash -euc '
               kas shell kas/kas-labautomation.yml \
                 --command "bitbake --parse-only labautomation-image"
             '

@@ -17,18 +17,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: docker/setup-buildx-action@v4
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y podman
 
       - name: Build and export container
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: Dockerfile
-          platforms: linux/amd64
-          tags: labautomation-ci:check
-          outputs: type=docker,dest=${{ runner.temp }}/labautomation-ci.tar
-          cache-from: type=gha,scope=ci-container
-          cache-to: type=gha,scope=ci-container,mode=max
+        run: |
+          podman build --file Dockerfile --tag localhost/labautomation-ci:check .
+          podman save --format oci-archive \
+            --output "$RUNNER_TEMP/labautomation-ci.tar" localhost/labautomation-ci:check
 
       - name: Share container with parser jobs
         uses: actions/upload-artifact@v4
