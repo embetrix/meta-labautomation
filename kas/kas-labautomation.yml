@@ -34,7 +34,7 @@ repos:
 
   meta-labgrid:
     url: https://github.com/labgrid-project/meta-labgrid.git
-    branch: master
+    branch: wrynose
     path: layers/meta-labgrid
 
   meta-freescale:
