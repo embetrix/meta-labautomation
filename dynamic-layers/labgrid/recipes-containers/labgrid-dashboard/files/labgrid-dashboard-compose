@@ -1,6 +1,24 @@
 #!/bin/sh
 set -eu
 
+if [ "${1:-}" = load ]; then
+    for component in api web; do
+        image="localhost/labautomation/labgrid-dashboard-$component:@VERSION@"
+        if @BINDIR@/podman image exists "$image"; then
+            current_id=$(@BINDIR@/podman image inspect --format '{{.Id}}' "$image")
+        else
+            status=$?
+            [ "$status" -eq 1 ] || exit "$status"
+            current_id=
+        fi
+        expected_id=$(cat "@DATADIR@/labgrid-dashboard/$component.id")
+        if [ "${current_id#sha256:}" != "$expected_id" ]; then
+            @BINDIR@/podman load --input "@DATADIR@/labgrid-dashboard/$component.tar"
+        fi
+    done
+    exit
+fi
+
 # Resolve the fallback before Compose reads the configuration
 export LABGRID_EXPORTER_HOST="${LABGRID_EXPORTER_HOST:-${LABGRID_CONTROLLER_HOST:?Start through labgrid-dashboard.service}}"
 exec @BINDIR@/podman-compose --env-file @SYSCONFDIR@/labgrid-dashboard/environment "$@"

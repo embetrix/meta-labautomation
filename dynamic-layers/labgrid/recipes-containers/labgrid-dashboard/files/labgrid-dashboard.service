@@ -13,7 +13,7 @@ Environment=LABGRID_CONTROLLER_HOST=%H
 EnvironmentFile=@SYSCONFDIR@/labgrid-dashboard/environment
 # Wait until the admin password is configured
 ExecCondition=/bin/sh -c 'test -n "$${LG_INITIAL_ADMIN_PASSWORD}"'
-ExecStartPre=@LIBEXECDIR@/labgrid-dashboard-compose build
+ExecStartPre=@LIBEXECDIR@/labgrid-dashboard-compose load
 # The web service waits for the API health check before starting
 ExecStart=@BINDIR@/timeout 120 @LIBEXECDIR@/labgrid-dashboard-compose up --detach --no-build
 ExecStopPost=@LIBEXECDIR@/labgrid-dashboard-compose down --timeout 30

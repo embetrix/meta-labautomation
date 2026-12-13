@@ -4,7 +4,7 @@ LICENSE = "MIT"
 
 inherit core-image
 
-# Leave room for the dashboard's container builds in QEMU
+# Leave room for the bundled container images in QEMU
 QB_MEM:qemuall = "-m 4096"
 IMAGE_ROOTFS_EXTRA_SPACE:qemuall = "8388608"
 
