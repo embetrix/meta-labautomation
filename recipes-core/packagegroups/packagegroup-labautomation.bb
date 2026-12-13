@@ -14,6 +14,7 @@ RDEPENDS:${PN} = " \
     packagegroup-labautomation-mcp \
     packagegroup-labautomation-ci \
     packagegroup-labautomation-containers \
+    packagegroup-labautomation-ai \
     packagegroup-labautomation-servers \
     packagegroup-labautomation-remote-access \
     packagegroup-labautomation-network \
