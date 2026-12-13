@@ -6,5 +6,5 @@ inherit packagegroup features_check
 REQUIRED_DISTRO_FEATURES = "virtualization seccomp ipv6"
 
 RDEPENDS:${PN} = " \
-    docker-moby \
+    podman \
 "

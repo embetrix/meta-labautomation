@@ -19,13 +19,13 @@ GROUPADD_PARAM:${PN} = " \
     --system gpio; \
     --system i2c; \
     --system spi; \
-    --system docker; \
+    --system podman; \
     --system kvm \
 "
 
 USERADD_PARAM:${PN} = "--create-home --user-group --key HOME_MODE=0750 \
     --home-dir /home/labautomation --shell /bin/sh \
-    --groups plugdev,usb,dialout,disk,gpio,i2c,spi,docker,kvm labautomation"
+    --groups plugdev,usb,dialout,disk,gpio,i2c,spi,podman,kvm labautomation"
 
 RDEPENDS:${PN} = "udev"
 

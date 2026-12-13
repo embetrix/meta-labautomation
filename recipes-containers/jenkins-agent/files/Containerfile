@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright 2026 Embetrix Embedded Systems Solutions <ayoub.zaki@embetrix.com>
 
-ARG BASE_IMAGE=jenkins/inbound-agent:jdk21
+ARG BASE_IMAGE=docker.io/jenkins/inbound-agent:jdk21
 FROM ${BASE_IMAGE}
 
 USER root

@@ -1,12 +1,15 @@
 [Unit]
 Description=GitHub Actions Runner
 Wants=network-online.target
-After=network-online.target docker.service
+Requires=podman.socket
+After=network-online.target podman.socket
 ConditionPathExists=@LOCALSTATEDIR@/lib/github-runner/.runner
 
 [Service]
 User=github-runner
 Group=github-runner
+Environment=CONTAINER_HOST=unix:///run/podman/podman.sock
+Environment=DOCKER_HOST=unix:///run/podman/podman.sock
 WorkingDirectory=@LOCALSTATEDIR@/lib/github-runner
 ExecStart=@LOCALSTATEDIR@/lib/github-runner/bin/runsvc.sh
 Restart=always

@@ -1,9 +1,9 @@
 [Unit]
 Description=Labgrid dashboard API and web containers
-Requires=docker.service
+Requires=var-data-var-lib-containers.service
 Wants=network-online.target labgrid-coordinator.service
-After=docker.service network-online.target labgrid-coordinator.service
-RequiresMountsFor=@SYSCONFDIR@/labgrid-dashboard /var/lib/docker
+After=var-data-var-lib-containers.service network-online.target labgrid-coordinator.service
+RequiresMountsFor=@SYSCONFDIR@/labgrid-dashboard
 
 [Service]
 Type=oneshot
@@ -13,9 +13,10 @@ Environment=LABGRID_CONTROLLER_HOST=%H
 EnvironmentFile=@SYSCONFDIR@/labgrid-dashboard/environment
 # Wait until the admin password is configured
 ExecCondition=/bin/sh -c 'test -n "$${LG_INITIAL_ADMIN_PASSWORD}"'
-ExecStartPre=@BINDIR@/docker compose --env-file @SYSCONFDIR@/labgrid-dashboard/environment build
-ExecStart=@BINDIR@/docker compose --env-file @SYSCONFDIR@/labgrid-dashboard/environment up --detach --wait --wait-timeout 120
-ExecStop=@BINDIR@/docker compose --env-file @SYSCONFDIR@/labgrid-dashboard/environment down --timeout 30
+ExecStartPre=@LIBEXECDIR@/labgrid-dashboard-compose build
+# The web service waits for the API health check before starting
+ExecStart=@BINDIR@/timeout 120 @LIBEXECDIR@/labgrid-dashboard-compose up --detach --no-build
+ExecStopPost=@LIBEXECDIR@/labgrid-dashboard-compose down --timeout 30
 TimeoutStartSec=0
 TimeoutStopSec=90
 

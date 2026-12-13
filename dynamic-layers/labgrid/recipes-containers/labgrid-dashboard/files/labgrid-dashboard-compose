@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+# Resolve the fallback before Compose reads the configuration
+export LABGRID_EXPORTER_HOST="${LABGRID_EXPORTER_HOST:-${LABGRID_CONTROLLER_HOST:?Start through labgrid-dashboard.service}}"
+exec @BINDIR@/podman-compose --env-file @SYSCONFDIR@/labgrid-dashboard/environment "$@"

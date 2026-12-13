@@ -90,7 +90,7 @@ OpenEmbedded/Yocto layer for building a Linux controller for lab automation and 
         <a href="https://www.jenkins.io/">Jenkins agent</a> ·
         <a href="https://about.gitlab.com/">GitLab runner</a> ·
         <a href="https://github.com/actions/runner">GitHub Actions runner</a> ·
-        <a href="https://www.docker.com/">Docker</a>
+        <a href="https://podman.io/">Podman</a>
       </td>
     </tr>
     <tr>

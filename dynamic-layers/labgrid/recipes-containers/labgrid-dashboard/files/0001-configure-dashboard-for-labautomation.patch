@@ -52,7 +52,7 @@ Signed-off-by: Ayoub Zaki <ayoub.zaki@embetrix.com>
 @@ -1,6 +1,8 @@
 -FROM python:3.12-slim
 +# meta-labautomation: bookworm provides the upstream libiio0 dependency.
-+FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
++FROM docker.io/library/python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
  
 -RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client rsync libiio0 libiio-dev && rm -rf /var/lib/apt/lists/*
 +RUN sed -i 's|http://|https://|g' /etc/apt/sources.list.d/debian.sources \
@@ -66,7 +66,7 @@ Signed-off-by: Ayoub Zaki <ayoub.zaki@embetrix.com>
 +# meta-labautomation: pin multi-architecture base images.
  # Stage 1: Build
 -FROM node:20-alpine AS build
-+FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS build
++FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS build
  WORKDIR /app
  COPY package.json package-lock.json* ./
  RUN npm ci
@@ -75,7 +75,7 @@ Signed-off-by: Ayoub Zaki <ayoub.zaki@embetrix.com>
  
  # Stage 2: Serve
 -FROM nginx:alpine
-+FROM nginx:alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
++FROM docker.io/library/nginx:alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
  COPY --from=build /app/dist /usr/share/nginx/html
  COPY nginx.conf /etc/nginx/conf.d/default.conf
  EXPOSE 80

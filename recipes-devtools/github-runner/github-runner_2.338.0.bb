@@ -29,8 +29,8 @@ INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
 USERADD_PACKAGES = "${PN}"
-GROUPADD_PARAM:${PN} = "--system docker"
-USERADD_PARAM:${PN} = "--system --user-group --groups docker --home-dir ${localstatedir}/lib/github-runner --no-create-home --shell /bin/bash github-runner"
+GROUPADD_PARAM:${PN} = "--system podman"
+USERADD_PARAM:${PN} = "--system --user-group --groups podman --home-dir ${localstatedir}/lib/github-runner --no-create-home --shell /bin/bash github-runner"
 
 SYSTEMD_SERVICE:${PN} = "github-runner.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
@@ -48,6 +48,7 @@ RDEPENDS:${PN} = " \
     libgssapi-krb5 \
     libstdc++ \
     libssl \
+    podman \
     zlib \
 "
 

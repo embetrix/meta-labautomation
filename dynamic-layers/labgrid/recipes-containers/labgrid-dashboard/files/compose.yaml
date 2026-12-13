@@ -2,7 +2,7 @@
 name: labgrid-dashboard
 services:
   api:
-    image: labautomation/labgrid-dashboard-api:e1088e62-6
+    image: localhost/labautomation/labgrid-dashboard-api:e1088e62-6
     build:
       context: ./source
       dockerfile: coordinator/api/Dockerfile
@@ -12,7 +12,7 @@ services:
     env_file:
       - @SYSCONFDIR@/labgrid-dashboard/environment
     environment:
-      LABGRID_EXPORTER_HOST: "${LABGRID_EXPORTER_HOST:-${LABGRID_CONTROLLER_HOST:?Start through labgrid-dashboard.service or set LABGRID_EXPORTER_HOST}}"
+      LABGRID_EXPORTER_HOST: "${LABGRID_EXPORTER_HOST:?Start through labgrid-dashboard.service or set LABGRID_EXPORTER_HOST}"
     volumes:
       - api-data:/data
       - @SYSCONFDIR@/labgrid-dashboard/ssh:/root/.ssh:ro
@@ -27,7 +27,7 @@ services:
       start_period: 20s
     restart: unless-stopped
   web:
-    image: labautomation/labgrid-dashboard-web:e1088e62-4
+    image: localhost/labautomation/labgrid-dashboard-web:e1088e62-4
     build:
       context: ./source/coordinator/web
       network: host

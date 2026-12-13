@@ -38,7 +38,7 @@ USERADD_PARAM:${PN} = "--system --user-group --home-dir ${localstatedir}/lib/git
 SYSTEMD_SERVICE:${PN} = "gitlab-runner.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
-RDEPENDS:${PN} = "bash ca-certificates git"
+RDEPENDS:${PN} = "bash ca-certificates git podman"
 
 do_install() {
     install -d ${D}${bindir}
