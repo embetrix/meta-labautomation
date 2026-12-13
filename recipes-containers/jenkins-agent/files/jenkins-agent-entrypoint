@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+if [ -n "${JENKINS_SECRET:-}" ]; then
+    set -- -secret "$JENKINS_SECRET" "$@"
+fi
+exec @BINDIR@/java -Djava.awt.headless=true -jar @DATADIR@/jenkins/agent.jar "$@"

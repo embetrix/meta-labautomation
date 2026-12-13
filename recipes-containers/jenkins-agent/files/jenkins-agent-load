@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+image="localhost/labautomation/jenkins-agent:@VERSION@"
+if @BINDIR@/podman image exists "$image"; then
+    current_id=$(@BINDIR@/podman image inspect --format '{{.Id}}' "$image")
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+    current_id=
+fi
+expected_id=$(cat @DATADIR@/jenkins-agent/image.id)
+if [ "${current_id#sha256:}" != "$expected_id" ]; then
+    @BINDIR@/podman load --input @DATADIR@/jenkins-agent/image.tar
+fi
