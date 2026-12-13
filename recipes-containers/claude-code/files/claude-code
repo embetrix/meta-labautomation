@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+
+image="localhost/labautomation/claude-code:@CLAUDE_CODE_VERSION@"
+
+# Use the controller's rootful storage for every caller
+engine() {
+    podman --remote --url unix:///run/podman/podman.sock "$@"
+}
+
+if engine image exists "$image"; then
+    current_id=$(engine image inspect --format '{{.Id}}' "$image")
+else
+    status=$?
+    if [ "$status" -eq 1 ]; then
+        current_id=
+    else
+        exit "$status"
+    fi
+fi
+expected_id=$(cat @DATADIR@/claude-code/image.id)
+if [ "${current_id#sha256:}" != "$expected_id" ]; then
+    engine load --input @DATADIR@/claude-code/image.tar >&2
+fi
+
+workspace=$(pwd -P)
+case "$workspace" in
+    *:*) echo "Workspace paths cannot contain a colon" >&2; exit 2 ;;
+esac
+caller_uid=$(id -u)
+caller_gid=$(id -g)
+
+set -- "$image" "$@"
+if [ "${ANTHROPIC_API_KEY+x}" = x ]; then
+    set -- --env ANTHROPIC_API_KEY "$@"
+fi
+if [ -t 0 ] && [ -t 1 ]; then
+    set -- --tty "$@"
+fi
+
+exec podman --remote --url unix:///run/podman/podman.sock run \
+    --rm --init --interactive --pull=never \
+    --user "$caller_uid:$caller_gid" \
+    --env HOME=/home/node --env TERM \
+    --volume "claude-code-$caller_uid:/home/node:U" \
+    --volume "$workspace:/workspace" --workdir /workspace \
+    "$@"
